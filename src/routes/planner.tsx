@@ -41,7 +41,7 @@ function Planner() {
   useEffect(() => { localStorage.setItem("sn-subjects", JSON.stringify(subjects)); }, [subjects]);
   const plan = buildPlan(subjects);
   return (
-    <div className="min-h-screen">
+    <div className="bg-paper min-h-screen">
       <Nav />
       <LoginNotice />
       <main className="mx-auto grid max-w-6xl gap-8 px-6 py-8 md:grid-cols-[320px_1fr]">
@@ -68,9 +68,9 @@ function Planner() {
           {subjects.length === 0 ? <p className="mt-4 text-muted-foreground">Add a subject to see your timetable.</p> : (
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {DAYS.map((d) => (
-                <div key={d} className="rounded-xl border border-border bg-card p-4">
+                <div key={d} className="card-lift rounded-2xl border border-border bg-card p-4">
                   <p className="font-display text-lg text-primary">{d}</p>
-                  {(plan[d] ?? []).map((b) => <p key={b.name} className="mt-2 rounded-md bg-secondary px-2 py-1 text-sm">{b.name} — {b.hours}h</p>)}
+                  {(plan[d] ?? []).map((b) => <p key={b.name} className="mt-2 rounded-md bg-accent/20 border-l-4 border-l-accent px-2 py-1 text-sm">{b.name} — {b.hours}h</p>)}
                   {(plan[d] ?? []).length === 0 && <p className="mt-2 text-sm text-muted-foreground">Rest day</p>}
                 </div>
               ))}
